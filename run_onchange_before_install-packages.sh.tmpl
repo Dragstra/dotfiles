@@ -1,0 +1,56 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+if [[ ! -x /opt/homebrew/bin/brew && ! -x /usr/local/bin/brew ]]; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+else
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+brew bundle --no-upgrade --file=/dev/stdin <<'BREWFILE'
+{{ range .packages.brew -}}
+brew {{ . | quote }}
+{{ end -}}
+{{ range .packages.cask -}}
+cask {{ . | quote }}
+{{ end -}}
+BREWFILE
+{{ else if and (eq .chezmoi.os "linux") (eq (get .chezmoi.osRelease "id") "fedora") -}}
+#!/bin/bash
+set -euo pipefail
+
+missing=()
+for pkg in {{ .packages.fedora | join " " }}; do
+  rpm -q "$pkg" >/dev/null 2>&1 || missing+=("$pkg")
+done
+
+# Only asks for sudo when something is actually missing.
+if (( ${#missing[@]} )); then
+  echo "Installing: ${missing[*]}"
+  if [[ " ${missing[*]} " == *" starship "* ]]; then
+    sudo dnf -y copr enable atim/starship
+  fi
+  sudo dnf install -y "${missing[@]}"
+fi
+
+# The font kitty.conf asks for; Fedora doesn't package the Nerd Font version.
+font_dir="$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+if ! compgen -G "$font_dir/*.ttf" >/dev/null; then
+  echo "Installing JetBrainsMono Nerd Font"
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL -o "$tmp/font.tar.xz" \
+    https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz
+  mkdir -p "$font_dir"
+  tar -xJf "$tmp/font.tar.xz" -C "$font_dir"
+  fc-cache -f "$font_dir"
+fi
+
+if [[ ! -x /opt/1Password/op-ssh-sign ]]; then
+  echo "1Password is missing; SSH and commit signing need it: https://1password.com/downloads/linux" >&2
+fi
+{{ end -}}

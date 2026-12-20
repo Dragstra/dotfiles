@@ -1,0 +1,41 @@
+# Changing a list makes `chezmoi apply` install whatever is missing.
+packages:
+  fedora:
+    - bat
+    - btop
+    - eza
+    - fastfetch
+    - fd-find
+    - fzf
+    - gh
+    - git-delta
+    - jq
+    - kitty
+    - lazygit
+    - neovim
+    - ripgrep
+    - starship   # from COPR atim/starship
+    - tmux
+    - zoxide
+    - zsh
+  brew:
+    - bat
+    - btop
+    - eza
+    - fastfetch
+    - fd
+    - fzf
+    - gh
+    - git-delta
+    - jq
+    - lazygit
+    - neovim
+    - ripgrep
+    - starship
+    - tmux
+    - zoxide
+  cask:
+    - 1password
+    - 1password-cli
+    - font-jetbrains-mono-nerd-font
+    - kitty

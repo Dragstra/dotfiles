@@ -1,0 +1,53 @@
+add_newline = false
+command_timeout = 1000
+
+format = """$directory$git_branch$git_status$fill$python$nodejs$rust$golang$cmd_duration$line_break$character"""
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"
+
+[directory]
+style = "blue"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+style = "mauve"
+
+[git_status]
+style = "yellow"
+
+[fill]
+symbol = " "
+
+[cmd_duration]
+min_time = 800
+format = "[$duration](dimmed white)"
+
+[python]
+symbol = " "
+format = "[$symbol$version](yellow)"
+
+[nodejs]
+symbol = " "
+format = "[$symbol$version](green)"
+
+[rust]
+symbol = " "
+format = "[$symbol$version](red)"
+
+[golang]
+symbol = " "
+format = "[$symbol$version](cyan)"
+
+[package]
+disabled = true
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true

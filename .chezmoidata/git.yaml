@@ -1,0 +1,2 @@
+# Public half of the SSH key in 1Password that signs commits.
+signingkey: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN8HKP1IDDgiI2MOvyyMJRNz6xOKRfGoatlYCTctsnBT"
