@@ -52,7 +52,8 @@ vim.pack.add({
   gh("nvim-treesitter/nvim-treesitter"),
 }, { confirm = false })
 
-require("catppuccin").setup({ flavour = "mocha" })
+-- Lets kitty's glass show through; floating windows stay solid.
+require("catppuccin").setup({ flavour = "mocha", transparent_background = true })
 vim.cmd.colorscheme("catppuccin-mocha")
 
 require("lualine").setup({

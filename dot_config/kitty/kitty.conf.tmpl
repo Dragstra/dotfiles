@@ -8,9 +8,17 @@ disable_ligatures never
 confirm_os_window_close 0
 enable_audio_bell no
 window_padding_width 12
-background_opacity 0.95
+background_opacity 0.85
 background_blur 32
+# Ctrl+Shift+A then 1 makes the window opaque, then D restores the glass.
+dynamic_background_opacity yes
 
+{{ if eq .chezmoi.os "darwin" -}}
+hide_window_decorations titlebar-only
+# Left Option is Alt (Alt+C, Alt+.); right Option still types special characters.
+macos_option_as_alt left
+
+{{ end -}}
 cursor_shape beam
 cursor_blink_interval 0.5
 cursor_trail 3

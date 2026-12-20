@@ -39,6 +39,15 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 # ---------- Keybindings ----------
 bindkey -e
 
+# Same word and line movement as in other apps (Karabiner leaves terminals alone)
+bindkey '^[[1;5D' backward-word       # Ctrl+Left
+bindkey '^[[1;5C' forward-word        # Ctrl+Right
+bindkey '^H' backward-kill-word       # Ctrl+Backspace
+bindkey '^[[3;5~' kill-word           # Ctrl+Delete
+bindkey '^[[3~' delete-char           # Delete
+bindkey '^[[H' beginning-of-line      # Home
+bindkey '^[[F' end-of-line            # End
+
 # ---------- Environment ----------
 export LANG=en_US.UTF-8
 export EDITOR=nvim
@@ -59,10 +68,6 @@ fi
 
 if command -v bat >/dev/null 2>&1; then
   alias cat='bat --paging=never --style=plain'
-fi
-
-if command -v rg >/dev/null 2>&1; then
-  alias grep='rg'
 fi
 
 # ---------- Git aliases ----------
