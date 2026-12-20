@@ -1,3 +1,3 @@
 # macOS only. `chezmoi apply` runs `mise install` whenever this file changes.
 [tools]
-node = "24"   # hammerhead's package.json and CI
+node = "24"

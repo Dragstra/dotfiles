@@ -50,7 +50,7 @@ packages:
     - lazygit
     - mise   # Node versions; see ~/.config/mise/config.toml
     - neovim
-    - php@8.4   # same as CI; .zshrc puts it before the newer php that composer pulls in
+    - php@8.4   # .zshrc puts it before the newer php that composer pulls in
     - pnpm
     - ripgrep
     - starship
