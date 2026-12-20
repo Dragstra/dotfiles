@@ -21,7 +21,6 @@ packages:
     - ripgrep
     - starship
     - tldr   # Fedora 45 dropped tealdeer; same `tldr` command
-    - tmux
     - tree-sitter-cli
     - wl-clipboard
     - yq
@@ -57,7 +56,6 @@ packages:
     - starship
     - symfony-cli/tap/symfony-cli
     - tealdeer
-    - tmux
     - tree-sitter-cli
     - yq
     - zoxide
@@ -68,6 +66,7 @@ packages:
     - 1password-cli
     - font-jetbrains-mono-nerd-font
     - kitty
+    - rectangle   # snaps windows; Karabiner's Meta+arrows use it
   # Needs admin rights, so a failure here does not stop `chezmoi apply`.
   cask_optional:
     - karabiner-elements

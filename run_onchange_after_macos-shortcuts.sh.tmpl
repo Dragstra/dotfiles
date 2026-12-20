@@ -21,6 +21,9 @@ shortcut 81 true "$right" "$ctrl_cmd"       # Move right a space
 shortcut 80 false "$left" "$ctrl_shift"     # The same with Shift; frees Ctrl+Shift+arrows to select words
 shortcut 82 false "$right" "$ctrl_shift"
 
+# Rectangle snaps windows with Ctrl+Option+arrows, which Karabiner's Meta+arrows send
+defaults write com.knollsoft.Rectangle alternateDefaultShortcuts -bool true
+
 # Applies the change without logging out
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 {{ end -}}

@@ -18,6 +18,29 @@ from-modifiers, from-key, to
   (list (list) "print_screen" (dict "key_code" "5" "modifiers" (list "left_command" "left_shift")))
   (list (list "command" "shift") "s" (dict "key_code" "4" "modifiers" (list "left_command" "left_shift")))
 -}}
+{{- /*
+KDE Meta key, only on a PC keyboard: the Mac's own Cmd key keeps Cmd+V and Cmd+arrows.
+Meta alone opens Spotlight; Meta+V opens Spotlight's clipboard history (Cmd+4 once
+Spotlight is open); Meta+arrows snap the window to that half with Rectangle's
+Ctrl+Option+arrow shortcuts.
+*/ -}}
+{{- $pcKeyboard := list (dict "type" "device_unless" "identifiers" (list (dict "is_built_in_keyboard" true))) -}}
+{{- $clipboardPage := dict "key_code" "4" "modifiers" (list "left_command") -}}
+{{- $meta := list
+      (dict "type" "basic" "conditions" $pcKeyboard
+        "from" (dict "key_code" "left_command" "modifiers" (dict "optional" (list "any")))
+        "to" (list (dict "key_code" "left_command"))
+        "to_if_alone" (list (dict "key_code" "spacebar" "modifiers" (list "left_command"))))
+      (dict "type" "basic" "conditions" $pcKeyboard
+        "from" (dict "key_code" "v" "modifiers" (dict "mandatory" (list "command") "optional" (list "caps_lock")))
+        "to" (list (dict "key_code" "spacebar" "modifiers" (list "left_command")))
+        "to_delayed_action" (dict "to_if_invoked" (list $clipboardPage) "to_if_canceled" (list $clipboardPage))
+        "parameters" (dict "basic.to_delayed_action_delay_milliseconds" 200)) -}}
+{{- range list "left_arrow" "right_arrow" "up_arrow" "down_arrow" -}}
+{{-   $meta = append $meta (dict "type" "basic" "conditions" $pcKeyboard
+        "from" (dict "key_code" . "modifiers" (dict "mandatory" (list "command") "optional" (list "caps_lock")))
+        "to" (list (dict "key_code" . "modifiers" (list "left_control" "left_option")))) -}}
+{{- end -}}
 {{- $ctrlToCmd := list "a" "b" "c" "f" "i" "k" "l" "n" "o" "p" "r" "s" "t" "u" "v" "w" "x" "z" "1" "2" "3" "4" "5" "6" "7" "8" "9" "0" "hyphen" "equal_sign" "slash" "return_or_enter" -}}
 {{- /* from-modifier, from-key, to-modifier, to-key */ -}}
 {{- $navigation := list
@@ -69,6 +92,7 @@ from-modifiers, from-key, to
       "from" (dict "key_code" "tab" "modifiers" (dict "mandatory" (list "option") "optional" $optional))
       "to" (list (dict "key_code" "tab" "modifiers" (list "left_command")))) -}}
 {{- $rules := list
+      (dict "description" "KDE Meta key on a PC keyboard" "manipulators" $meta)
       (dict "description" "KDE system shortcuts" "manipulators" $system)
       (dict "description" "Fedora-style Ctrl shortcuts" "manipulators" $shortcuts)
       (dict "description" "Fedora-style word and line movement" "manipulators" $moves)
