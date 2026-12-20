@@ -17,6 +17,8 @@ dynamic_background_opacity yes
 hide_window_decorations titlebar-only
 # Left Option is Alt (Alt+C, Alt+.); right Option still types special characters.
 macos_option_as_alt left
+# Ctrl+Shift+P then N: pick a path:line on screen and open it at that line in PhpStorm.
+map ctrl+shift+p>n kitten hints --type=linenum --linenum-action=background sh -c 'open -na PhpStorm.app --args --line "$1" "$(realpath "$2")"' _ {line} {path}
 
 {{ end -}}
 cursor_shape beam
