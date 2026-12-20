@@ -16,6 +16,16 @@
 	gpgsign = true
 [core]
 	autocrlf = input
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	syntax-theme = Catppuccin Mocha
+	navigate = true
+	line-numbers = true
+	hyperlinks = true
+[merge]
+	conflictStyle = zdiff3
 [gpg "ssh"]
 	program = {{ $sign }}
 [credential "https://github.com"]

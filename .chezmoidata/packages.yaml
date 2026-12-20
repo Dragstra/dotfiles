@@ -18,6 +18,8 @@ packages:
     - tmux
     - zoxide
     - zsh
+    - zsh-autosuggestions
+    - zsh-syntax-highlighting
   brew:
     - bat
     - btop
@@ -34,6 +36,8 @@ packages:
     - starship
     - tmux
     - zoxide
+    - zsh-autosuggestions
+    - zsh-syntax-highlighting
   cask:
     - 1password
     - 1password-cli

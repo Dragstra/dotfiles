@@ -45,6 +45,8 @@ export EDITOR=nvim
 export VISUAL=nvim
 export PAGER=bat
 export LESS='-R'
+export BAT_THEME="Catppuccin Mocha"
+export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 
 # ---------- Better defaults ----------
@@ -90,6 +92,14 @@ if command -v zoxide >/dev/null 2>&1; then
 fi
 
 if command -v fzf >/dev/null 2>&1; then
+  export FZF_DEFAULT_OPTS=" \
+    --height=60% --layout=reverse --border=rounded --prompt='❯ ' --pointer='▶' --marker='✓' \
+    --color=bg+:#313244,spinner:#f5e0dc,hl:#f38ba8 \
+    --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc \
+    --color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8 \
+    --color=border:#6c7086,label:#cdd6f4"
+  export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then eza --tree --level=2 --icons=always --color=always {}; else bat --color=always --style=numbers --line-range=:200 {}; fi'"
+  export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --icons=always --color=always {}'"
   source <(fzf --zsh)
 fi
 
@@ -105,3 +115,16 @@ fi
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+
+# ---------- Suggestions and highlighting (highlighting must load last) ----------
+for dir in /usr/share "${HOMEBREW_PREFIX:-/opt/homebrew}/share"; do
+  if [[ -r $dir/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6c7086'
+    source $dir/zsh-autosuggestions/zsh-autosuggestions.zsh
+  fi
+  if [[ -r $dir/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+    source ~/.config/zsh/catppuccin-mocha-highlighting.zsh
+    source $dir/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  fi
+done
+unset dir
