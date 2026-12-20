@@ -9,6 +9,7 @@ packages:
     - fd-find
     - fzf
     - gh
+    - gcc   # compiles Neovim syntax parsers
     - git-delta
     - jq
     - kitty
@@ -17,6 +18,8 @@ packages:
     - ripgrep
     - starship   # from COPR atim/starship
     - tmux
+    - tree-sitter-cli
+    - wl-clipboard
     - zoxide
     - zsh
     - zsh-autosuggestions
@@ -37,6 +40,7 @@ packages:
     - ripgrep
     - starship
     - tmux
+    - tree-sitter-cli
     - zoxide
     - zsh-autosuggestions
     - zsh-syntax-highlighting
