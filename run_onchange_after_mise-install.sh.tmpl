@@ -1,0 +1,9 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Installs what ~/.config/mise/config.toml lists; runs again when that file changes.
+# config.toml hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+mise install --yes
+{{ end -}}

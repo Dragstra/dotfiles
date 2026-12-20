@@ -36,9 +36,11 @@ done
 # Only asks for sudo when something is actually missing.
 if (( ${#missing[@]} )); then
   echo "Installing: ${missing[*]}"
-  if [[ " ${missing[*]} " == *" starship "* ]]; then
-    sudo dnf -y copr enable atim/starship
+{{- range $pkg, $repo := .packages.copr }}
+  if [[ " ${missing[*]} " == *" {{ $pkg }} "* ]]; then
+    sudo dnf -y copr enable {{ $repo }}
   fi
+{{- end }}
   sudo dnf install -y "${missing[@]}"
 fi
 

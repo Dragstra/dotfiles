@@ -36,4 +36,5 @@ Then:
 | `chezmoi update` | Pull and apply the latest version |
 | `chezmoi cd` | Open the repo to commit and push |
 
-Packages are listed in `.chezmoidata/packages.yaml`.
+Packages are listed in `.chezmoidata/packages.yaml`. On macOS, Node versions come from
+mise: `dot_config/mise/config.toml`.

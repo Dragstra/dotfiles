@@ -26,6 +26,22 @@
 	hyperlinks = true
 [merge]
 	conflictStyle = zdiff3
+[rebase]
+	updateRefs = true
+[rerere]
+	enabled = true
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[branch]
+	sort = -committerdate
+[diff]
+	tool = difftastic
+[difftool]
+	prompt = false
+[difftool "difftastic"]
+	cmd = difft "$LOCAL" "$REMOTE"
 [gpg "ssh"]
 	program = {{ $sign }}
 [credential "https://github.com"]

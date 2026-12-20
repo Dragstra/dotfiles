@@ -4,6 +4,7 @@ packages:
     - atuin
     - bat
     - btop
+    - difftastic
     - eza
     - fastfetch
     - fd-find
@@ -11,36 +12,54 @@ packages:
     - gh
     - gcc   # compiles Neovim syntax parsers
     - git-delta
+    - hyperfine
     - jq
     - kitty
+    - lazydocker
     - lazygit
     - neovim
     - ripgrep
-    - starship   # from COPR atim/starship
+    - starship
+    - tldr   # Fedora 45 dropped tealdeer; same `tldr` command
     - tmux
     - tree-sitter-cli
     - wl-clipboard
+    - yq
     - zoxide
     - zsh
     - zsh-autosuggestions
     - zsh-syntax-highlighting
+  # Fedora packages that come from a COPR repository: package -> repository
+  copr:
+    lazydocker: atim/lazydocker
+    starship: atim/starship
   brew:
     - atuin
     - bat
     - btop
+    - composer
+    - difftastic
     - eza
     - fastfetch
     - fd
     - fzf
     - gh
     - git-delta
+    - hyperfine
     - jq
+    - lazydocker
     - lazygit
+    - mise   # Node versions; see ~/.config/mise/config.toml
     - neovim
+    - php@8.4   # same as CI; .zshrc puts it before the newer php that composer pulls in
+    - pnpm
     - ripgrep
     - starship
+    - symfony-cli/tap/symfony-cli
+    - tealdeer
     - tmux
     - tree-sitter-cli
+    - yq
     - zoxide
     - zsh-autosuggestions
     - zsh-syntax-highlighting
