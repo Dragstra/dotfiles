@@ -101,6 +101,24 @@ if command -v fzf >/dev/null 2>&1; then
   export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then eza --tree --level=2 --icons=always --color=always {}; else bat --color=always --style=numbers --line-range=:200 {}; fi'"
   export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --icons=always --color=always {}'"
   source <(fzf --zsh)
+
+  # Tab completion through fzf (after compinit, before autosuggestions)
+  if [[ -r ~/.local/share/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh ]]; then
+    source ~/.local/share/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh
+    zstyle ':completion:*' menu no
+    zstyle ':completion:*:descriptions' format '[%d]'
+    zstyle ':completion:*:git-checkout:*' sort false
+    zstyle ':fzf-tab:*' use-fzf-default-opts yes
+    zstyle ':fzf-tab:*' switch-group '<' '>'
+    zstyle ':fzf-tab:*' fzf-pad 4
+    zstyle ':fzf-tab:complete:(cd|z|__zoxide_z):*' fzf-min-height 15
+    zstyle ':fzf-tab:complete:(cd|z|__zoxide_z):*' fzf-preview 'eza -1 --icons=always --color=always $realpath'
+  fi
+fi
+
+# Ctrl+R history search; Up arrow keeps its normal behavior (after fzf, which also binds Ctrl+R)
+if command -v atuin >/dev/null 2>&1; then
+  eval "$(atuin init zsh --disable-up-arrow)"
 fi
 
 # ---------- Prompt ----------

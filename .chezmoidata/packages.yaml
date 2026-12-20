@@ -1,6 +1,7 @@
 # Changing a list makes `chezmoi apply` install whatever is missing.
 packages:
   fedora:
+    - atuin
     - bat
     - btop
     - eza
@@ -21,6 +22,7 @@ packages:
     - zsh-autosuggestions
     - zsh-syntax-highlighting
   brew:
+    - atuin
     - bat
     - btop
     - eza

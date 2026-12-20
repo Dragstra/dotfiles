@@ -1,0 +1,6 @@
+# Zsh plugin without a Fedora package; pinned to v1.3.0.
+[".local/share/zsh/plugins/fzf-tab"]
+    type = "archive"
+    url = "https://github.com/Aloxaf/fzf-tab/archive/d7e0234614dbe5369fdd760907d12c0e05a4dccc.tar.gz"
+    stripComponents = 1
+    checksum.sha256 = "3f0f56c168ab59ad87363a15931f27847eac5dfc34e10a033a04ae84372c56ac"
