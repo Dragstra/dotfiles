@@ -22,6 +22,8 @@ Then:
 1. Sign in to 1Password and turn on **Settings > Developer > SSH agent**.
 2. Run `gh auth login`.
 3. On Fedora, make zsh the login shell: `chsh -s /usr/bin/zsh`.
+4. On macOS, open Karabiner-Elements and allow the permissions it asks for. It makes
+   Ctrl shortcuts work like on Fedora. In JetBrains IDEs, pick the same keymap as on Fedora.
 
 ## Daily use
 

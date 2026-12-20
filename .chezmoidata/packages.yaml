@@ -49,3 +49,6 @@ packages:
     - 1password-cli
     - font-jetbrains-mono-nerd-font
     - kitty
+  # Needs admin rights, so a failure here does not stop `chezmoi apply`.
+  cask_optional:
+    - karabiner-elements

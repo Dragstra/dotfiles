@@ -1,0 +1,56 @@
+{{- /*
+macOS only: make Ctrl shortcuts work like on Fedora. To add a shortcut, add its
+key to $ctrlToCmd. Shift always passes through (Ctrl+Shift+T -> Cmd+Shift+T).
+*/ -}}
+{{- $ctrlToCmd := list "a" "b" "c" "f" "i" "k" "l" "n" "o" "p" "r" "s" "t" "u" "v" "w" "x" "z" "1" "2" "3" "4" "5" "6" "7" "8" "9" "0" "hyphen" "equal_sign" "slash" "return_or_enter" -}}
+{{- /* from-modifier, from-key, to-modifier, to-key */ -}}
+{{- $navigation := list
+  (list "control" "left_arrow" "left_option" "left_arrow")
+  (list "control" "right_arrow" "left_option" "right_arrow")
+  (list "control" "delete_or_backspace" "left_option" "delete_or_backspace")
+  (list "control" "delete_forward" "left_option" "delete_forward")
+  (list "control" "home" "left_command" "up_arrow")
+  (list "control" "end" "left_command" "down_arrow")
+  (list "" "home" "left_command" "left_arrow")
+  (list "" "end" "left_command" "right_arrow")
+-}}
+{{- /* Terminals need the real Ctrl; JetBrains IDEs use their own Windows/Linux keymap. */ -}}
+{{- $except := list (dict "type" "frontmost_application_unless" "bundle_identifiers" (list
+  "^net\\.kovidgoyal\\.kitty$"
+  "^com\\.apple\\.Terminal$"
+  "^com\\.googlecode\\.iterm2$"
+  "^com\\.jetbrains\\."
+  "^com\\.google\\.android\\.studio"
+  "^com\\.microsoft\\.rdc"
+  "^com\\.parallels\\."
+  "^com\\.vmware\\."
+)) -}}
+{{- $optional := list "shift" "caps_lock" -}}
+{{- $shortcuts := list -}}
+{{- range $ctrlToCmd -}}
+{{-   $shortcuts = append $shortcuts (dict "type" "basic" "conditions" $except
+        "from" (dict "key_code" . "modifiers" (dict "mandatory" (list "control") "optional" $optional))
+        "to" (list (dict "key_code" . "modifiers" (list "left_command")))) -}}
+{{- end -}}
+{{- $shortcuts = append $shortcuts (dict "type" "basic" "conditions" $except
+      "from" (dict "key_code" "y" "modifiers" (dict "mandatory" (list "control") "optional" (list "caps_lock")))
+      "to" (list (dict "key_code" "z" "modifiers" (list "left_command" "left_shift")))) -}}
+{{- $moves := list -}}
+{{- range $navigation -}}
+{{-   $mods := dict "optional" $optional -}}
+{{-   if index . 0 -}}{{- $mods = dict "mandatory" (list (index . 0)) "optional" $optional -}}{{- end -}}
+{{-   $moves = append $moves (dict "type" "basic" "conditions" $except
+        "from" (dict "key_code" (index . 1) "modifiers" $mods)
+        "to" (list (dict "key_code" (index . 3) "modifiers" (list (index . 2))))) -}}
+{{- end -}}
+{{- $altTab := list (dict "type" "basic"
+      "from" (dict "key_code" "tab" "modifiers" (dict "mandatory" (list "option") "optional" $optional))
+      "to" (list (dict "key_code" "tab" "modifiers" (list "left_command")))) -}}
+{{- $rules := list
+      (dict "description" "Fedora-style Ctrl shortcuts" "manipulators" $shortcuts)
+      (dict "description" "Fedora-style word and line movement" "manipulators" $moves)
+      (dict "description" "Alt+Tab switches apps" "manipulators" $altTab) -}}
+{{- dict "profiles" (list (dict
+      "name" "Fedora-style" "selected" true
+      "virtual_hid_keyboard" (dict "keyboard_type_v2" "ansi")
+      "complex_modifications" (dict "rules" $rules))) | toPrettyJson }}
