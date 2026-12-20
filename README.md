@@ -23,7 +23,8 @@ Then:
 2. Run `gh auth login`.
 3. On Fedora, make zsh the login shell: `chsh -s /usr/bin/zsh`.
 4. On macOS, open Karabiner-Elements and allow the permissions it asks for. It makes
-   Ctrl shortcuts work like on Fedora. In JetBrains IDEs, pick the same keymap as on Fedora.
+   Ctrl shortcuts and KDE's system shortcuts work like on Fedora, with a PC keyboard's
+   Win key as Meta. In JetBrains IDEs, pick the same keymap as on Fedora.
 
 ## Daily use
 

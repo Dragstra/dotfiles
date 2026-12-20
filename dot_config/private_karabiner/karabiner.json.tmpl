@@ -1,7 +1,23 @@
 {{- /*
-macOS only: make Ctrl shortcuts work like on Fedora. To add a shortcut, add its
-key to $ctrlToCmd. Shift always passes through (Ctrl+Shift+T -> Cmd+Shift+T).
+macOS only: make Ctrl shortcuts and KDE's system shortcuts work like on Fedora.
+To add a shortcut, add its key to $ctrlToCmd. Shift always passes through
+(Ctrl+Shift+T -> Cmd+Shift+T).
 */ -}}
+{{- /*
+KDE system shortcuts, in every app. A PC keyboard's Win key arrives as Cmd, so
+Cmd stands for Meta: Alt+F4 close window, Meta+L lock screen, Meta+E files,
+Ctrl+Alt+T terminal, Print screenshot tool, Meta+Shift+S screenshot of an area.
+Meta+Ctrl+arrows (switch desktop) is a macOS setting: run_onchange_after_macos-shortcuts.sh.
+from-modifiers, from-key, to
+*/ -}}
+{{- $kde := list
+  (list (list "option") "f4" (dict "key_code" "w" "modifiers" (list "left_command")))
+  (list (list "command") "l" (dict "key_code" "q" "modifiers" (list "left_control" "left_command")))
+  (list (list "command") "e" (dict "shell_command" "open ~"))
+  (list (list "control" "option") "t" (dict "shell_command" "open -a kitty"))
+  (list (list) "print_screen" (dict "key_code" "5" "modifiers" (list "left_command" "left_shift")))
+  (list (list "command" "shift") "s" (dict "key_code" "4" "modifiers" (list "left_command" "left_shift")))
+-}}
 {{- $ctrlToCmd := list "a" "b" "c" "f" "i" "k" "l" "n" "o" "p" "r" "s" "t" "u" "v" "w" "x" "z" "1" "2" "3" "4" "5" "6" "7" "8" "9" "0" "hyphen" "equal_sign" "slash" "return_or_enter" -}}
 {{- /* from-modifier, from-key, to-modifier, to-key */ -}}
 {{- $navigation := list
@@ -43,10 +59,17 @@ key to $ctrlToCmd. Shift always passes through (Ctrl+Shift+T -> Cmd+Shift+T).
         "from" (dict "key_code" (index . 1) "modifiers" $mods)
         "to" (list (dict "key_code" (index . 3) "modifiers" (list (index . 2))))) -}}
 {{- end -}}
+{{- $system := list -}}
+{{- range $kde -}}
+{{-   $system = append $system (dict "type" "basic"
+        "from" (dict "key_code" (index . 1) "modifiers" (dict "mandatory" (index . 0) "optional" (list "caps_lock")))
+        "to" (list (index . 2))) -}}
+{{- end -}}
 {{- $altTab := list (dict "type" "basic"
       "from" (dict "key_code" "tab" "modifiers" (dict "mandatory" (list "option") "optional" $optional))
       "to" (list (dict "key_code" "tab" "modifiers" (list "left_command")))) -}}
 {{- $rules := list
+      (dict "description" "KDE system shortcuts" "manipulators" $system)
       (dict "description" "Fedora-style Ctrl shortcuts" "manipulators" $shortcuts)
       (dict "description" "Fedora-style word and line movement" "manipulators" $moves)
       (dict "description" "Alt+Tab switches apps" "manipulators" $altTab) -}}

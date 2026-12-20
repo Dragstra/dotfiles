@@ -1,0 +1,26 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+set -euo pipefail
+
+# Switch desktops with Meta+Ctrl+arrows, as in KDE. macOS's default Ctrl+arrows
+# take word jumps away from kitty and JetBrains, which Karabiner leaves alone.
+left=123
+right=124
+ctrl_cmd=$((0x800000 | 0x40000 | 0x100000))     # arrow key + Ctrl + Cmd
+ctrl_shift=$((0x800000 | 0x40000 | 0x20000))    # arrow key + Ctrl + Shift
+
+# id, enabled (true/false), key, modifiers; XML keeps the numbers typed
+shortcut() {
+  defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$1" \
+    "<dict><key>enabled</key><$2/><key>value</key><dict>
+      <key>parameters</key><array><integer>65535</integer><integer>$3</integer><integer>$4</integer></array>
+      <key>type</key><string>standard</string></dict></dict>"
+}
+shortcut 79 true "$left" "$ctrl_cmd"        # Move left a space
+shortcut 81 true "$right" "$ctrl_cmd"       # Move right a space
+shortcut 80 false "$left" "$ctrl_shift"     # The same with Shift; frees Ctrl+Shift+arrows to select words
+shortcut 82 false "$right" "$ctrl_shift"
+
+# Applies the change without logging out
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+{{ end -}}
